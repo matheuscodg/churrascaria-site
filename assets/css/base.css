@@ -1,0 +1,217 @@
+/* ==========================================================================
+   base.css
+   Estilos globais sobre o Bootstrap: elementos, tipografia, botões,
+   utilitários do site, animação de "revelar ao rolar" e movimento reduzido.
+   ========================================================================== */
+
+/* ---------- Elementos ---------- */
+html {
+  scroll-padding-top: var(--altura-header); /* âncoras não ficam embaixo do header fixo */
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  line-height: 1.15;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cor-laranja);
+  outline-offset: 3px;
+}
+
+/* O layout original usa no máximo 1140px de largura, também em telas xxl. */
+@media (min-width: 1400px) {
+  .container {
+    max-width: var(--largura-maxima);
+  }
+}
+
+/* ---------- Utilitários do site ---------- */
+.texto-script {
+  font-family: var(--fonte-script);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Chamada curta acima dos títulos ("Nossa história", "O que servimos"...) */
+.sobretitulo {
+  margin-bottom: .25rem;
+  font-family: var(--fonte-script);
+  font-size: 1.5rem;
+  line-height: 1.3;
+  color: var(--cor-laranja-escuro);
+}
+
+.titulo-secao {
+  margin-bottom: 56px;
+  text-align: center;
+}
+
+.titulo-secao h2 {
+  margin-bottom: 0;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+.titulo-secao p:not(.sobretitulo) {
+  max-width: 620px;
+  margin: 14px auto 0;
+  opacity: .85;
+}
+
+.secao {
+  padding-block: var(--espaco-secao);
+}
+
+/* Link "Pular para o conteúdo" (aparece só ao navegar pelo teclado) */
+.pular-conteudo:focus {
+  position: fixed !important;
+  top: 12px;
+  left: 12px;
+  z-index: 1100;
+  padding: 10px 18px;
+  border-radius: var(--raio-pilula);
+  background: var(--cor-laranja);
+  color: var(--cor-marrom);
+  font-weight: 600;
+}
+
+/* Etiqueta em formato de pílula */
+.chip {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: var(--raio-pilula);
+  background: var(--cor-creme);
+  font-size: .8rem;
+}
+
+/* ---------- Botões (variações do .btn do Bootstrap) ---------- */
+.btn {
+  --bs-btn-padding-x: 1.75rem;
+  --bs-btn-padding-y: .875rem;
+  --bs-btn-font-weight: 600;
+  --bs-btn-font-size: 1rem;
+  --bs-btn-border-width: 2px;
+  --bs-btn-border-radius: var(--raio-pilula);
+  transition:
+    transform var(--duracao-rapida),
+    background-color var(--duracao-rapida),
+    border-color var(--duracao-rapida),
+    color var(--duracao-rapida),
+    box-shadow var(--duracao-rapida);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-botao);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--cor-laranja);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.btn-laranja {
+  --bs-btn-color: var(--cor-marrom);
+  --bs-btn-bg: var(--cor-laranja);
+  --bs-btn-border-color: var(--cor-laranja);
+  --bs-btn-hover-color: var(--cor-marrom);
+  --bs-btn-hover-bg: var(--cor-laranja-escuro);
+  --bs-btn-hover-border-color: var(--cor-laranja-escuro);
+  --bs-btn-active-color: var(--cor-marrom);
+  --bs-btn-active-bg: var(--cor-laranja-escuro);
+  --bs-btn-active-border-color: var(--cor-laranja-escuro);
+}
+
+.btn-contorno-creme {
+  --bs-btn-color: var(--cor-creme);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--cor-creme);
+  --bs-btn-hover-color: var(--cor-marrom);
+  --bs-btn-hover-bg: var(--cor-creme);
+  --bs-btn-hover-border-color: var(--cor-creme);
+  --bs-btn-active-color: var(--cor-marrom);
+  --bs-btn-active-bg: var(--cor-creme);
+  --bs-btn-active-border-color: var(--cor-creme);
+}
+
+.btn-marrom {
+  --bs-btn-color: var(--cor-laranja);
+  --bs-btn-bg: var(--cor-marrom);
+  --bs-btn-border-color: var(--cor-marrom);
+  --bs-btn-hover-color: var(--cor-laranja);
+  --bs-btn-hover-bg: var(--cor-marrom-escuro);
+  --bs-btn-hover-border-color: var(--cor-marrom-escuro);
+  --bs-btn-active-color: var(--cor-laranja);
+  --bs-btn-active-bg: var(--cor-marrom-escuro);
+  --bs-btn-active-border-color: var(--cor-marrom-escuro);
+}
+
+.btn-instagram {
+  --bs-btn-color: #fff;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-border-color: transparent;
+  background-image: var(--gradiente-instagram);
+}
+
+.btn-whatsapp {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--cor-whatsapp);
+  --bs-btn-border-color: var(--cor-whatsapp);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--cor-whatsapp-escuro);
+  --bs-btn-hover-border-color: var(--cor-whatsapp-escuro);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--cor-whatsapp-escuro);
+  --bs-btn-active-border-color: var(--cor-whatsapp-escuro);
+}
+
+/* ---------- Revelar ao rolar ----------
+   Só esconde o conteúdo quando o JavaScript está ativo (classe .js no <html>),
+   assim o site continua legível mesmo sem JS. */
+.js .revela {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity var(--duracao-lenta) ease, transform var(--duracao-lenta) ease;
+}
+
+.js .revela.visivel {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .js .revela {
+    opacity: 1;
+    transform: none;
+  }
+}

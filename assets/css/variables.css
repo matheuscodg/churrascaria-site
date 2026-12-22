@@ -1,0 +1,73 @@
+/* ==========================================================================
+   variables.css
+   Tokens de design (cores, fontes, medidas, sombras) e ajustes das
+   variáveis CSS do Bootstrap 5.3. Altere as cores do site só aqui.
+   Cores tiradas da logo: laranja #F4A228 / marrom #4A2512.
+   ========================================================================== */
+
+:root {
+  /* ---------- Cores da marca ---------- */
+  --cor-laranja: #f4a228;
+  --cor-laranja-rgb: 244, 162, 40;
+  --cor-laranja-escuro: #e08a12;
+  --cor-marrom: #4a2512;
+  --cor-marrom-rgb: 74, 37, 18;
+  --cor-marrom-escuro: #2e160a;
+  --cor-marrom-escuro-rgb: 46, 22, 10;
+  --cor-creme: #fff4e2;
+  --cor-creme-rgb: 255, 244, 226;
+  --cor-areia: #fbe8c8;
+  --cor-branco: #fff;
+
+  /* Cores de apoio (marcas externas e detalhes) */
+  --cor-estrela: #f5b301;
+  --cor-google: #4285f4;
+  --cor-whatsapp: #1f7a3a;
+  --cor-whatsapp-escuro: #186330;
+  --gradiente-instagram: linear-gradient(45deg, #f09433, #dc2743 60%, #bc1888);
+
+  /* ---------- Tipografia ---------- */
+  --fonte-texto: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte-titulo: 'Oswald', Impact, 'Arial Narrow', sans-serif;
+  --fonte-script: 'Lobster', cursive;
+
+  /* ---------- Medidas ---------- */
+  --altura-header: 76px;
+  --largura-maxima: 1140px;
+  --espaco-secao: 96px;
+  --raio: 16px;
+  --raio-sm: 12px;
+  --raio-pilula: 50rem;
+
+  /* ---------- Sombras ---------- */
+  --sombra-header: 0 2px 12px rgba(0, 0, 0, .25);
+  --sombra-botao: 0 8px 20px rgba(0, 0, 0, .2);
+  --sombra-card: 0 10px 30px rgba(var(--cor-marrom-rgb), .08);
+  --sombra-media: 0 10px 24px rgba(var(--cor-marrom-escuro-rgb), .35);
+  --sombra-grande: 0 18px 40px rgba(var(--cor-marrom-escuro-rgb), .25);
+
+  /* ---------- Movimento ---------- */
+  --duracao-rapida: .2s;
+  --duracao-media: .3s;
+  --duracao-lenta: .7s;
+
+  /* ---------- Bootstrap 5.3 ---------- */
+  --bs-body-font-family: var(--fonte-texto);
+  --bs-body-line-height: 1.6;
+  --bs-body-color: var(--cor-marrom);
+  --bs-body-color-rgb: var(--cor-marrom-rgb);
+  --bs-body-bg: var(--cor-creme);
+  --bs-heading-color: inherit;
+  --bs-link-color: var(--cor-laranja-escuro);
+  --bs-link-color-rgb: 224, 138, 18;
+  --bs-link-hover-color: var(--cor-marrom);
+  --bs-link-hover-color-rgb: var(--cor-marrom-rgb);
+  --bs-border-radius: var(--raio-sm);
+  --bs-border-radius-lg: var(--raio);
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --espaco-secao: 72px;
+  }
+}

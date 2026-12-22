@@ -1,0 +1,489 @@
+/* ==========================================================================
+   sections.css
+   Estilos de cada seção da página, na ordem em que aparecem no HTML.
+   Fotos de fundo: Unsplash (licença livre). Para trocar por fotos reais,
+   coloque o arquivo em assets/img/fotos/ e troque a URL na variável --foto.
+   ========================================================================== */
+
+/* ==========================================================================
+   Apresentação (hero)
+   ========================================================================== */
+.hero {
+  --foto: url("https://images.unsplash.com/photo-1705359573325-f2006d5e459f?auto=format&fit=crop&q=70&w=1920&h=1080");
+  padding: 80px 0 100px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 78% 40%, rgba(var(--cor-laranja-rgb), .28), transparent 55%),
+    linear-gradient(100deg, rgba(var(--cor-marrom-escuro-rgb), .96) 0%, rgba(var(--cor-marrom-escuro-rgb), .86) 45%, rgba(var(--cor-marrom-rgb), .72) 100%),
+    var(--foto) center / cover no-repeat,
+    var(--cor-marrom-escuro);
+  color: var(--cor-creme);
+}
+
+.hero__titulo {
+  margin-bottom: 8px;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+}
+
+.hero__titulo .texto-script {
+  display: block;
+  font-size: 1.25em;
+  color: var(--cor-laranja);
+}
+
+.hero__descricao {
+  max-width: 520px;
+  margin-block: 20px 32px;
+  font-size: 1.1rem;
+  opacity: .92;
+}
+
+.hero__numeros {
+  gap: 36px;
+  margin: 44px 0 0;
+}
+
+.hero__numero {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: 2rem;
+  color: var(--cor-laranja);
+}
+
+.hero__legenda {
+  font-size: .85rem;
+  opacity: .85;
+}
+
+@media (max-width: 991.98px) {
+  .hero {
+    padding: 48px 0 80px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero {
+    --foto: url("https://images.unsplash.com/photo-1705359573325-f2006d5e459f?auto=format&fit=crop&q=70&w=900&h=1400");
+  }
+}
+
+/* ==========================================================================
+   Faixa rolando
+   ========================================================================== */
+.faixa {
+  padding: 18px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--cor-laranja);
+  color: var(--cor-marrom);
+  font-family: var(--fonte-titulo);
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.faixa__trilho {
+  display: inline-block;
+  animation: rola 25s linear infinite;
+}
+
+.faixa__item {
+  margin: 0 28px;
+}
+
+@keyframes rola {
+  to { transform: translateX(-50%); }
+}
+
+/* ==========================================================================
+   Quem somos
+   ========================================================================== */
+.quem-somos__fotos {
+  position: relative;
+  max-width: 460px;
+  margin-inline: auto;
+  padding: 0 18% 14% 0;
+}
+
+.quem-somos__fotos img {
+  border-radius: var(--raio);
+  object-fit: cover;
+  box-shadow: var(--sombra-grande);
+}
+
+.quem-somos__foto-principal {
+  width: 100%;
+  aspect-ratio: 7 / 8;
+}
+
+.quem-somos__foto-detalhe {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 48%;
+  aspect-ratio: 1 / 1;
+  border: 6px solid var(--cor-creme);
+}
+
+.quem-somos__carimbo {
+  position: absolute;
+  top: 24px;
+  left: -14px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: var(--cor-marrom);
+  color: var(--cor-creme);
+  box-shadow: var(--sombra-media);
+  transform: rotate(-4deg);
+}
+
+.quem-somos__ano {
+  display: block;
+  font-family: var(--fonte-script);
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--cor-laranja);
+}
+
+.quem-somos__carimbo small {
+  font-size: .75rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.quem-somos h2 {
+  margin-bottom: 18px;
+  font-size: 2.4rem;
+}
+
+.valores__item {
+  height: 100%;
+  padding: 18px;
+  border: 2px solid var(--cor-laranja);
+  border-radius: var(--raio-sm);
+  background: var(--cor-branco);
+  text-align: center;
+  transition: transform var(--duracao-rapida);
+}
+
+.valores__item:hover {
+  transform: translateY(-4px);
+}
+
+.valores__icone {
+  font-size: 1.8rem;
+}
+
+.valores__nome {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--fonte-titulo);
+  text-transform: uppercase;
+}
+
+@media (min-width: 992px) {
+  .quem-somos__fotos {
+    max-width: none;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .quem-somos__carimbo {
+    left: 0;
+  }
+}
+
+/* ==========================================================================
+   Serviços (cardápio)
+   ========================================================================== */
+.servicos {
+  background: var(--cor-marrom);
+  color: var(--cor-creme);
+}
+
+.servicos .sobretitulo {
+  color: var(--cor-laranja);
+}
+
+/* Happy hour */
+.happy-hour {
+  --foto: url("https://images.unsplash.com/photo-1546622891-02c72c1537b6?auto=format&fit=crop&q=70&w=1400&h=600");
+  margin-top: 48px;
+  padding: 40px 48px;
+  border-radius: var(--raio);
+  background:
+    linear-gradient(90deg, rgba(var(--cor-laranja-rgb), .98) 0%, rgba(var(--cor-laranja-rgb), .93) 55%, rgba(var(--cor-laranja-rgb), .55) 100%),
+    var(--foto) center / cover,
+    var(--cor-laranja);
+  color: var(--cor-marrom);
+}
+
+.happy-hour__titulo {
+  font-size: 2rem;
+}
+
+.happy-hour__titulo .texto-script {
+  font-size: 1.2em;
+}
+
+.happy-hour__texto {
+  margin-bottom: 0;
+  font-weight: 500;
+}
+
+.happy-hour__precos {
+  gap: 14px;
+  margin: 14px 0 0;
+}
+
+.happy-hour__precos li {
+  padding: 6px 14px;
+  border-radius: var(--raio-pilula);
+  background: var(--cor-marrom);
+  color: var(--cor-creme);
+  font-size: .85rem;
+}
+
+.servicos__observacao {
+  margin: 28px 0 0;
+  text-align: center;
+  font-size: .85rem;
+  opacity: .7;
+}
+
+@media (max-width: 991.98px) {
+  .happy-hour {
+    padding: 32px;
+  }
+}
+
+/* ==========================================================================
+   Galeria
+   ========================================================================== */
+.galeria__grade {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 220px;
+  gap: 14px;
+}
+
+.galeria__item {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--raio);
+}
+
+.galeria__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.05);
+  transition: transform .6s, filter .4s;
+}
+
+.galeria__item:hover img {
+  transform: scale(1.08);
+  filter: saturate(1.25);
+}
+
+.galeria__item--destaque {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.galeria__item--larga,
+.galeria__item--larga-desktop {
+  grid-column: span 2;
+}
+
+.galeria__instagram {
+  margin: 28px 0 0;
+  text-align: center;
+  font-weight: 500;
+}
+
+.galeria__instagram a {
+  border-bottom: 2px solid currentColor;
+  font-weight: 600;
+  color: var(--cor-laranja-escuro);
+}
+
+@media (max-width: 991.98px) {
+  .galeria__grade {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 150px;
+  }
+
+  .galeria__item--larga-desktop {
+    grid-column: span 1;
+  }
+}
+
+/* ==========================================================================
+   Feedback
+   ========================================================================== */
+.feedback {
+  background: var(--cor-areia);
+}
+
+.feedback__rodape {
+  margin: 36px 0 0;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Onde estamos
+   ========================================================================== */
+.onde h2 {
+  margin-bottom: 24px;
+  font-size: 2.4rem;
+}
+
+.onde__lista {
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.onde__lista li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px dashed rgba(var(--cor-marrom-rgb), .2);
+}
+
+.onde__icone {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--cor-laranja);
+  font-size: 1.2rem;
+}
+
+.onde__rotulo {
+  display: block;
+  font-family: var(--fonte-titulo);
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+.onde__lista a {
+  font-weight: 600;
+  color: var(--cor-laranja-escuro);
+}
+
+.onde__mapa {
+  overflow: hidden;
+  border: 6px solid var(--cor-marrom);
+  border-radius: var(--raio);
+  background: var(--cor-marrom);
+  box-shadow: var(--sombra-grande);
+}
+
+.onde__mapa iframe {
+  border: 0;
+}
+
+/* ==========================================================================
+   Chamada final (CTA)
+   ========================================================================== */
+.cta {
+  --foto: url("https://images.unsplash.com/photo-1746003625469-9eee9bc8e509?auto=format&fit=crop&q=70&w=1600&h=700");
+  padding-block: var(--espaco-secao);
+  background:
+    linear-gradient(rgba(var(--cor-marrom-escuro-rgb), .82), rgba(var(--cor-marrom-escuro-rgb), .88)),
+    var(--foto) center / cover,
+    var(--cor-marrom);
+  color: var(--cor-creme);
+  text-align: center;
+}
+
+.cta h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--cor-laranja);
+}
+
+.cta__texto {
+  margin: 12px 0 28px;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Rodapé
+   ========================================================================== */
+.rodape {
+  padding: 56px 0 24px;
+  background: var(--cor-marrom-escuro);
+  color: var(--cor-creme);
+}
+
+.rodape__logo {
+  width: 110px;
+  margin-bottom: 12px;
+}
+
+.rodape__titulo {
+  margin-bottom: 12px;
+  font-size: 1.15rem;
+  color: var(--cor-laranja);
+}
+
+.rodape p,
+.rodape li {
+  margin-bottom: 6px;
+  font-size: .92rem;
+  opacity: .85;
+}
+
+.rodape ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rodape a:hover {
+  color: var(--cor-laranja);
+}
+
+.rodape .rodape__copy {
+  margin: 40px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(var(--cor-creme-rgb), .12);
+  text-align: center;
+  font-size: .8rem;
+  opacity: .6;
+}
+
+/* ==========================================================================
+   Página de erro (404.html)
+   ========================================================================== */
+.pagina-erro {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 48px 0;
+  background: var(--cor-marrom-escuro);
+  color: var(--cor-creme);
+  text-align: center;
+}
+
+.pagina-erro__logo {
+  width: 140px;
+  margin: 0 auto 24px;
+}
+
+.pagina-erro h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--cor-laranja);
+}
+
+.pagina-erro p {
+  margin: 12px auto 28px;
+  max-width: 460px;
+  opacity: .9;
+}

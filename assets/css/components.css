@@ -1,0 +1,628 @@
+/* ==========================================================================
+   components.css
+   Componentes reutilizáveis: cabeçalho/menu, logo animada, selo,
+   card do cardápio, depoimento e botão "voltar ao topo".
+   Nomes de classe no padrão BEM (bloco__elemento--modificador).
+   ========================================================================== */
+
+/* ==========================================================================
+   Cabeçalho e menu (Bootstrap navbar)
+   ========================================================================== */
+.site-header {
+  background: var(--cor-marrom);
+  box-shadow: var(--sombra-header);
+}
+
+.site-header .navbar {
+  --bs-navbar-padding-y: 0;
+  --bs-navbar-color: var(--cor-creme);
+  --bs-navbar-hover-color: var(--cor-laranja);
+  --bs-navbar-active-color: var(--cor-laranja);
+  --bs-navbar-brand-color: var(--cor-laranja);
+  --bs-navbar-brand-hover-color: var(--cor-laranja);
+  --bs-navbar-nav-link-padding-x: 0;
+  --bs-navbar-toggler-padding-x: .5rem;
+  --bs-navbar-toggler-border-color: transparent;
+  --bs-navbar-toggler-focus-width: 0;
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23FFF4E2' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Links do menu: Oswald em caixa alta, como os títulos do site */
+.site-header .nav-link {
+  font-family: var(--fonte-titulo);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  transition: color var(--duracao-rapida), background-color var(--duracao-rapida), box-shadow var(--duracao-rapida);
+}
+
+.site-header .nav-link:hover {
+  background: rgba(var(--cor-creme-rgb), .08);
+}
+
+/* Seção atual (o scrollspy do Bootstrap aplica .active) */
+.site-header .nav-link.active {
+  background: rgba(var(--cor-laranja-rgb), .14);
+}
+
+/* Botão "Venha nos visitar" */
+.site-header .menu-cta {
+  --bs-btn-padding-x: 1.25rem;
+  --bs-btn-padding-y: .6rem;
+  --bs-btn-font-size: .9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+}
+
+.site-header .menu-cta svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.site-header .menu-cta:hover {
+  box-shadow: 0 6px 18px rgba(var(--cor-laranja-rgb), .35);
+}
+
+/* Botão do menu no celular (hambúrguer, vira X quando aberto) */
+.site-header .navbar-toggler {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: var(--raio-sm);
+  background: rgba(var(--cor-creme-rgb), .08);
+  transition: background-color var(--duracao-rapida);
+}
+
+.site-header .navbar-toggler:hover {
+  background: rgba(var(--cor-creme-rgb), .15);
+}
+
+/* O Bootstrap remove o contorno no foco; aqui ele volta para quem usa teclado */
+.site-header .navbar-toggler:focus-visible {
+  outline: 3px solid var(--cor-laranja);
+  outline-offset: 2px;
+}
+
+.site-header .navbar-toggler-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.site-header .navbar-toggler[aria-expanded="true"] {
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23FFF4E2' stroke-linecap='round' stroke-width='2' d='M8 8l14 14M22 8L8 22'/%3e%3c/svg%3e");
+}
+
+/* Marca (logo + nome) */
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--altura-header);
+  margin-right: 0;
+  padding: 0;
+}
+
+.marca__logo {
+  width: 56px;
+  height: auto;
+  transition: transform var(--duracao-media);
+}
+
+.marca:hover .marca__logo {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.marca__nome {
+  display: block;
+  font-family: var(--fonte-script);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.marca__slogan {
+  display: block;
+  font-size: .62rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cor-creme);
+  opacity: .7;
+}
+
+/* Desktop: links em pílula */
+@media (min-width: 992px) {
+  .site-header .navbar {
+    --bs-navbar-nav-link-padding-x: 1rem;
+  }
+
+  .site-header .nav-link {
+    --bs-nav-link-padding-y: .5rem;
+    border-radius: var(--raio-pilula);
+  }
+}
+
+/* Telas médias: menos respiro para tudo caber em uma linha */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .site-header .navbar {
+    --bs-navbar-nav-link-padding-x: .7rem;
+  }
+}
+
+/* Mobile: menu aberto em lista */
+@media (max-width: 991.98px) {
+  .site-header .navbar-toggler {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .site-header .navbar-collapse {
+    padding-block: 8px 16px;
+    border-top: 1px solid rgba(var(--cor-creme-rgb), .12);
+  }
+
+  .site-header .nav-item + .nav-item {
+    margin-top: 4px;
+  }
+
+  .site-header .nav-link {
+    padding: 12px 16px;
+    border-radius: var(--raio-sm);
+  }
+
+  /* Barrinha laranja à esquerda marca a seção atual */
+  .site-header .nav-link.active {
+    box-shadow: inset 3px 0 0 var(--cor-laranja);
+  }
+
+  .site-header .menu-cta {
+    width: 100%;
+    margin-top: 12px;
+    --bs-btn-padding-y: .8rem;
+    --bs-btn-font-size: 1rem;
+  }
+}
+
+/* ==========================================================================
+   Selo (pílula de destaque)
+   ========================================================================== */
+.selo {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 6px 16px;
+  border-radius: var(--raio-pilula);
+  background: var(--cor-laranja);
+  color: var(--cor-marrom);
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Logo animada
+   Selo em SVG com anel de texto girando, brasa pulsando, chamas e faíscas.
+   As faíscas (canvas) e a inclinação 3D ficam em js/modules/logo-animada.js.
+   ========================================================================== */
+.logo-animada {
+  position: relative;
+  width: min(460px, 100%);
+  aspect-ratio: 1 / 1;
+  transform-style: preserve-3d;
+  transition: transform var(--duracao-rapida) ease-out;
+  will-change: transform;
+  animation: logo-entra 1.1s cubic-bezier(.2, .9, .3, 1.3) backwards;
+}
+
+.logo-animada > * {
+  position: absolute;
+}
+
+.logo-animada__faiscas {
+  inset: -12%;
+  z-index: 4;
+  width: 124%;
+  height: 124%;
+  pointer-events: none;
+}
+
+.logo-animada__selo {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 22px 40px rgba(0, 0, 0, .5));
+}
+
+.logo-animada__disco {
+  transform-origin: 250px 250px;
+  animation: brasa 3.2s ease-in-out infinite;
+}
+
+.logo-animada__gira {
+  transform-origin: 250px 250px;
+  animation: gira 40s linear infinite;
+}
+
+.logo-animada__anel-tracejado {
+  transform-origin: 250px 250px;
+  animation: gira 60s linear infinite reverse;
+}
+
+.logo-animada__texto-anel {
+  fill: var(--cor-laranja);
+  font-family: var(--fonte-titulo);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.logo-animada__arte {
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  width: 62%;
+  transform: translate(-50%, -52%) translateZ(40px);
+  filter: drop-shadow(0 10px 14px rgba(var(--cor-marrom-escuro-rgb), .45));
+  animation: respira 5s ease-in-out infinite;
+}
+
+.logo-animada__fogo {
+  bottom: -17%;
+  left: 50%;
+  z-index: 5;
+  width: 30%;
+  overflow: visible;
+  transform: translateX(-50%) translateZ(60px);
+}
+
+.logo-animada__chama {
+  transform-origin: 50% 100%;
+  transform-box: fill-box;
+}
+
+.logo-animada__chama--1 {
+  fill: var(--cor-laranja-escuro);
+  animation: chama 1.1s ease-in-out infinite alternate;
+}
+
+.logo-animada__chama--2 {
+  fill: #ffb938;
+  animation: chama .9s ease-in-out infinite alternate-reverse;
+}
+
+.logo-animada__chama--3 {
+  fill: #e8681a;
+  animation: chama 1.3s ease-in-out infinite alternate;
+}
+
+@media (max-width: 991.98px) {
+  .logo-animada {
+    width: min(330px, 80vw);
+    margin-bottom: 64px; /* espaço para as chamas abaixo do selo */
+  }
+}
+
+@keyframes gira {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes brasa {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.18) saturate(1.15); }
+}
+
+@keyframes respira {
+  0%, 100% { transform: translate(-50%, -52%) translateZ(40px); }
+  50% { transform: translate(-50%, -55%) translateZ(40px) scale(1.02); }
+}
+
+@keyframes chama {
+  from { transform: scale(1, 1) skewX(0); }
+  to { transform: scale(.88, 1.15) skewX(4deg); }
+}
+
+@keyframes logo-entra {
+  from { opacity: 0; transform: scale(.6) rotate(-20deg); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   Card do cardápio (Bootstrap card)
+   ========================================================================== */
+.card-cardapio {
+  --bs-card-bg: var(--cor-marrom-escuro);
+  --bs-card-color: var(--cor-creme);
+  --bs-card-border-color: rgba(var(--cor-laranja-rgb), .25);
+  --bs-card-border-radius: var(--raio);
+  --bs-card-inner-border-radius: var(--raio);
+  overflow: hidden;
+  transition: transform .25s, border-color .25s;
+}
+
+.card-cardapio:hover {
+  transform: translateY(-6px);
+  border-color: var(--cor-laranja);
+}
+
+.card-cardapio__foto {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.card-cardapio__foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--cor-marrom-escuro), transparent 55%);
+}
+
+.card-cardapio__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s;
+}
+
+.card-cardapio:hover .card-cardapio__foto img {
+  transform: scale(1.07);
+}
+
+.card-cardapio__corpo {
+  position: relative;
+  margin-top: -28px;
+  padding: 4px 28px 28px;
+}
+
+.card-cardapio__titulo {
+  margin-bottom: 10px;
+  font-size: 1.35rem;
+  color: var(--cor-laranja);
+}
+
+.card-cardapio__descricao {
+  margin-bottom: 0;
+  font-size: .95rem;
+  opacity: .88;
+}
+
+/* Lista de itens e preços */
+.lista-precos {
+  margin: 16px 0 0;
+  padding: 12px 0 0;
+  list-style: none;
+  border-top: 1px dashed rgba(var(--cor-creme-rgb), .25);
+}
+
+.lista-precos li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  font-size: .9rem;
+}
+
+.lista-precos__valor {
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--cor-laranja);
+}
+
+.lista-precos .lista-precos__subtitulo {
+  display: block;
+  padding: 12px 0 2px;
+  font: 700 .82rem var(--fonte-titulo);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--cor-laranja-escuro);
+}
+
+.lista-precos--continuacao {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Botão "Ver todos / Mostrar menos" (dispara o collapse do Bootstrap) */
+.btn-ver-todos {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 6px 14px;
+  border: 1px solid rgba(var(--cor-laranja-rgb), .5);
+  border-radius: var(--raio-pilula);
+  background: transparent;
+  color: var(--cor-laranja);
+  font-size: .82rem;
+  font-weight: 600;
+  transition: background-color var(--duracao-rapida), color var(--duracao-rapida);
+}
+
+.btn-ver-todos::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--duracao-rapida);
+}
+
+.btn-ver-todos[aria-expanded="true"]::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.btn-ver-todos:hover,
+.btn-ver-todos:focus-visible {
+  background: var(--cor-laranja);
+  color: var(--cor-marrom-escuro);
+}
+
+.btn-ver-todos__fechar,
+.btn-ver-todos[aria-expanded="true"] .btn-ver-todos__abrir {
+  display: none;
+}
+
+.btn-ver-todos[aria-expanded="true"] .btn-ver-todos__fechar {
+  display: inline;
+}
+
+/* ==========================================================================
+   Depoimento (avaliação do Google)
+   ========================================================================== */
+.depoimento {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px 30px;
+  border-top: 5px solid var(--cor-laranja);
+  border-radius: var(--raio);
+  background: var(--cor-branco);
+  box-shadow: var(--sombra-card);
+}
+
+.depoimento__autor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.depoimento__avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--cor-marrom);
+  color: var(--cor-laranja);
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+
+.depoimento__nome {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.depoimento__perfil {
+  font-size: .8rem;
+  opacity: .7;
+}
+
+.depoimento__google {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-left: auto;
+  border: 1px solid rgba(var(--cor-marrom-rgb), .15);
+  border-radius: 50%;
+  background: var(--cor-creme);
+  color: var(--cor-google);
+  font: 700 .95rem var(--fonte-texto);
+}
+
+.depoimento__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.depoimento__estrelas {
+  font-size: 1.15rem;
+  line-height: 1;
+  letter-spacing: 2px;
+  color: var(--cor-estrela);
+}
+
+.depoimento__texto {
+  margin: 0;
+  font-size: .98rem;
+  line-height: 1.65;
+}
+
+.depoimento__texto p {
+  margin: 0;
+}
+
+.depoimento__notas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 14px;
+  list-style: none;
+  border-radius: var(--raio-sm);
+  background: var(--cor-creme);
+  font-size: .85rem;
+}
+
+.depoimento__notas li + li::before {
+  content: "|";
+  margin-right: 8px;
+  opacity: .35;
+}
+
+.depoimento__notas b {
+  color: var(--cor-laranja-escuro);
+}
+
+/* ==========================================================================
+   Botão "voltar ao topo"
+   ========================================================================== */
+.voltar-topo {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1030;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 3px solid var(--cor-marrom);
+  border-radius: 50%;
+  background: var(--cor-laranja);
+  color: var(--cor-marrom);
+  box-shadow: var(--sombra-media);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition:
+    opacity .25s,
+    transform .25s,
+    visibility .25s,
+    background-color var(--duracao-rapida);
+}
+
+.voltar-topo.visivel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.voltar-topo:hover {
+  background: var(--cor-laranja-escuro);
+  color: var(--cor-marrom);
+  transform: translateY(-3px);
+}
+
+.voltar-topo svg {
+  width: 22px;
+  height: 22px;
+}
+
+@media (max-width: 991.98px) {
+  .voltar-topo {
+    right: 14px;
+    bottom: 14px;
+    width: 46px;
+    height: 46px;
+  }
+}
